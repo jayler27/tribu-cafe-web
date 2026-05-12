@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perfil de caficultor — Carlos Espinosa Vargas. Tribu Café, Cachipay, Cundinamarca.">
+  <title>Carlos Espinosa Vargas — Tribu Café</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* === ESTILOS ADICIONALES PERFIL === */
+    .contacto-directo {
+      background: var(--color-blanco);
+      border-radius: 16px;
+      padding: 36px;
+      margin-top: 32px;
+      border: 1px solid rgba(92, 58, 33, 0.12);
+      box-shadow: 0 2px 16px rgba(92, 58, 33, 0.08);
+    }
+
+    .contacto-directo h3 {
+      font-family: var(--fuente-titulo);
+      font-size: 1.3rem;
+      color: var(--color-primario);
+      margin-bottom: 20px;
+    }
+
+    .contacto-rapido {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .btn--whatsapp {
+      background: #25D366;
+      color: white;
+      border-color: #25D366;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn--whatsapp:hover {
+      background: #1ebe59;
+      border-color: #1ebe59;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+    }
+
+    .btn--correo {
+      background: var(--color-secundario);
+      color: white;
+      border-color: var(--color-secundario);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn--correo:hover {
+      background: #6F4E37;
+      border-color: #6F4E37;
+      transform: translateY(-2px);
+    }
+
+    .separador-contacto {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--color-texto-claro);
+      font-size: 0.85rem;
+    }
+
+    .separador-contacto::before,
+    .separador-contacto::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(92, 58, 33, 0.15);
+    }
+
+    .certificaciones {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .cert-badge {
+      background: var(--color-crema);
+      border: 1px solid rgba(92, 58, 33, 0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primario);
+    }
+
+    .producto-precio {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primario);
+      margin: 10px 0 4px;
+    }
+
+    .producto-presentacion {
+      font-size: 0.82rem;
+      color: var(--color-texto-claro);
+      margin-bottom: 12px;
+    }
+
+    .producto-proceso {
+      display: inline-block;
+      background: var(--color-crema);
+      color: var(--color-secundario);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .formulario-interno {
+      margin-top: 0;
+    }
+
+    .formulario-interno .campo {
+      margin-bottom: 16px;
+    }
+
+    .formulario-interno label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-texto);
+      margin-bottom: 6px;
+    }
+
+    .formulario-interno input,
+    .formulario-interno textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid rgba(92, 58, 33, 0.18);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: var(--fuente-base);
+      color: var(--color-texto);
+      background-color: var(--color-fondo);
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .formulario-interno input:focus,
+    .formulario-interno textarea:focus {
+      border-color: var(--color-secundario);
+      box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
+      background-color: white;
+    }
+
+    .formulario-interno textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    .exito-mensaje {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .exito-mensaje.visible {
+      display: block;
+    }
+
+    .exito-mensaje h4 {
+      color: #166534;
+      margin-bottom: 6px;
+    }
+
+    .exito-mensaje p {
+      color: #15803d;
+      font-size: 0.9rem;
+    }
+
+    .finca-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .finca-dato {
+      background: var(--color-crema);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .finca-dato strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-texto-claro);
+      margin-bottom: 4px;
+    }
+
+    .finca-dato span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-primario);
+    }
+
+    @media (max-width: 768px) {
+      .finca-info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .contacto-rapido {
+        flex-direction: column;
+      }
+
+      .contacto-rapido .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .finca-info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contacto-directo {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__logo">
+        <img src="../assets/logo.jpeg" alt="Tribu Café Logo" class="header__logo-img">
+        <span class="header__logo-texto">Tribu <span>Café</span></span>
+      </a>
+      <nav>
+        <ul class="nav__lista">
+          <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+          <li><a href="caficultores.html" class="nav__enlace activo">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+          <li><a href="contacto.html" class="nav__enlace nav__enlace--cta">Contacto</a></li>
+        </ul>
+        <button class="nav__hamburguesa" id="hamburguesa" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+    <div class="nav__menu-movil" id="menu-movil">
+      <ul class="nav__lista">
+        <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+        <li><a href="caficultores.html" class="nav__enlace">Caficultores</a></li>
+        <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+        <li><a href="contacto.html" class="nav__enlace">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section class="caficultor-detalle">
+
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="../index.html">Inicio</a> › <a href="caficultores.html">Caficultores</a> › Carlos Espinosa Vargas
+      </nav>
+
+      <!-- Hero del caficultor -->
+      <div class="detalle__hero">
+
+        <div class="detalle__imagen-wrapper">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=700&h=560&fit=crop"
+            alt="Bhakti Coffee Farm de Carlos Espinosa en Cachipay, Cundinamarca" class="detalle__imagen">
+        </div>
+
+        <div class="detalle__info">
+          <p class="detalle__region-tag">📍 Cachipay, Cundinamarca</p>
+          <h1 class="detalle__nombre">Carlos Espinosa Vargas</h1>
+          <p class="detalle__finca">Bhakti Coffee Farm · Cachipay, Cundinamarca · 1,400 - 1,800 msnm</p>
+
+          <div class="detalle__stats">
+            <div class="stat">
+              <span class="stat__numero">1,400 - 1,800</span>
+              <span class="stat__etiqueta">msnm altitud</span>
+            </div>
+            <div class="stat">
+              <span class="stat__numero">83+</span>
+              <span class="stat__etiqueta">Puntos SCA</span>
+            </div>
+            <div class="stat">
+              <span class="stat__numero">2.5 ha</span>
+              <span class="stat__etiqueta">Área de cultivo</span>
+            </div>
+          </div>
+
+          <!-- Historia -->
+          <p class="detalle__historia">
+            Carlos Espinosa es caficultor en el municipio de La Palma, Cundinamarca, una zona reconocida por sus
+            condiciones favorables para el cultivo de café. Desde joven se vinculó al trabajo en finca, aprendiendo de
+            su familia las prácticas tradicionales del cultivo en las zonas montañosas del departamento.
+          </p>
+
+          <p class="detalle__historia">
+            Con el paso del tiempo, decidió orientar su producción hacia cafés de mayor calidad, implementando mejoras
+            en los procesos de cosecha y beneficio. Este cambio le ha permitido obtener perfiles más limpios y
+            consistentes, acercándose al mercado de café de especialidad.
+          </p>
+
+          <p class="detalle__historia">
+            Actualmente, Carlos trabaja en conjunto con productores cercanos, compartiendo conocimientos y fortaleciendo
+            el trabajo comunitario. Su enfoque se centra en mejorar la calidad del café y generar mayores oportunidades
+            para quienes dependen de esta actividad en la región.
+          </p>
+
+          <!-- Certificaciones -->
+          <div class="certificaciones">
+            <span class="cert-badge">✓ Rainforest Alliance</span>
+            <span class="cert-badge">✓ Café de Cundinamarca</span>
+            <span class="cert-badge">✓ Comercio Justo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información de finca -->
+      <div
+        style="max-width:var(--ancho-max); margin:0 auto 40px; background:var(--color-crema); border-radius:16px; padding:40px;">
+        <h2
+          style="font-family:var(--fuente-titulo); font-size:1.6rem; color:var(--color-primario); margin-bottom:28px;">
+          🏡 Información de la finca</h2>
+        <div class="finca-info-grid">
+          <div class="finca-dato"><strong>Nombre</strong><span>Bhakti Coffee Farm</span></div>
+          <div class="finca-dato"><strong>Municipio</strong><span>Cachipay, Cundinamarca</span></div>
+          <div class="finca-dato"><strong>Altitud</strong><span>1,400 - 1,800 msnm</span></div>
+          <div class="finca-dato"><strong>Área total</strong><span>2.5 hectáreas</span></div>
+          <div class="finca-dato"><strong>Años de experiencia</strong><span>10 años</span></div>
+          <div class="finca-dato"><strong>Tipo de producción</strong><span>Pequeño productor</span></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:8px;">
+          <div>
+            <h3
+              style="color:var(--color-secundario); font-size:0.85rem; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">
+              🌱 Variedades cultivadas</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+              <li
+                style="display:flex; align-items:center; gap:10px; background:white; padding:12px 16px; border-radius:8px;">
+                <span>🏆</span>
+                <div><strong style="color:var(--color-primario);">Castillo</strong> <span
+                    style="color:var(--color-texto-claro); font-size:0.88rem;">— Resistente, cuerpo equilibrado</span>
+                </div>
+              </li>
+              <li
+                style="display:flex; align-items:center; gap:10px; background:white; padding:12px 16px; border-radius:8px;">
+                <span>⭐</span>
+                <div><strong style="color:var(--color-primario);">Cenicafé 1</strong> <span
+                    style="color:var(--color-texto-claro); font-size:0.88rem;">— Alta productividad, sabor dulce</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3
+              style="color:var(--color-secundario); font-size:0.85rem; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px;">
+              ⚗️ Procesos de beneficio</h3>
+            <ul style="list-style:none; display:flex; flex-direction:column; gap:10px;">
+              <li
+                style="display:flex; align-items:center; gap:10px; background:white; padding:12px 16px; border-radius:8px;">
+                <span>💧</span>
+                <div><strong style="color:var(--color-primario);">Lavado (Washed)</strong> <span
+                    style="color:var(--color-texto-claro); font-size:0.88rem;">— Canal de correteo tradicional</span>
+                </div>
+              </li>
+              <li
+                style="display:flex; align-items:center; gap:10px; background:white; padding:12px 16px; border-radius:8px;">
+                <span>🍯</span>
+                <div><strong style="color:var(--color-primario);">Honey process</strong> <span
+                    style="color:var(--color-texto-claro); font-size:0.88rem;">— Mucílago parcial, secado solar</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catálogo de productos -->
+      <div class="detalle__productos">
+        <h2>☕ Catálogo de café disponible</h2>
+        <div class="productos__grid">
+
+          <article class="producto-item">
+            <div class="producto-item__icono">💧</div>
+            <h3 class="producto-item__nombre">Castillo Lavado — La Esperanza</h3>
+            <span class="producto-proceso">Washed · Lavado tradicional</span>
+            <p class="producto-item__descripcion">Perfil de sabor: panela, fruta amarilla, nuez tostada. Final limpio y
+              dulce. Puntaje SCA: 86 pts. Ideal para filtrado y espresso.</p>
+            <p class="producto-precio">$28.000 / 500g &nbsp;·&nbsp; $52.000 / 1kg</p>
+            <p class="producto-presentacion">Presentaciones: 500g · 1kg · Saco 70kg (por pedido)</p>
+            <p style="margin-top:8px; font-weight:600; color:var(--color-acento); font-size:0.85rem;">✓ Disponible todo
+              el año</p>
+            <a href="#contacto-caficultor" class="btn btn--cafe"
+              style="margin-top:14px; padding:8px 18px; font-size:0.88rem;">Contactar por este café</a>
+          </article>
+
+          <article class="producto-item">
+            <div class="producto-item__icono">🍯</div>
+            <h3 class="producto-item__nombre">Cenicafé 1 Honey</h3>
+            <span class="producto-proceso">Honey Process · Mucílago 40%</span>
+            <p class="producto-item__descripcion">Perfil de sabor: caramelo, durazno, ciruela. Cuerpo medio-alto, acidez
+              suave. Secado en camas africanas 18 días. SCA: 84 pts.</p>
+            <p class="producto-precio">$32.000 / 500g &nbsp;·&nbsp; $60.000 / 1kg</p>
+            <p class="producto-presentacion">Presentaciones: 500g · 1kg</p>
+            <p style="margin-top:8px; font-weight:600; color:var(--color-acento); font-size:0.85rem;">✓ Cosecha: junio –
+              octubre</p>
+            <a href="#contacto-caficultor" class="btn btn--cafe"
+              style="margin-top:14px; padding:8px 18px; font-size:0.88rem;">Contactar por este café</a>
+          </article>
+
+          <article class="producto-item">
+            <div class="producto-item__icono">🎯</div>
+            <h3 class="producto-item__nombre">Microlote Especial — Blend</h3>
+            <span class="producto-proceso">Washed · Lote limitado</span>
+            <p class="producto-item__descripcion">Mezcla de los mejores lotes de Castillo y Cenicafé 1. Notas a
+              chocolate, vainilla y frutos amarillos. SCA: 87 pts. Producción: 200 kg/año.</p>
+            <p class="producto-precio">$45.000 / 500g &nbsp;·&nbsp; $85.000 / 1kg</p>
+            <p class="producto-presentacion">Presentaciones: 500g · 1kg · Edición limitada</p>
+            <p style="margin-top:8px; font-weight:600; color:#e53e3e; font-size:0.85rem;">⚡ Stock limitado — octubre a
+              diciembre</p>
+            <a href="#contacto-caficultor" class="btn btn--cafe"
+              style="margin-top:14px; padding:8px 18px; font-size:0.88rem;">Contactar por este café</a>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Módulo de contacto directo -->
+      <div id="contacto-caficultor" style="max-width:var(--ancho-max); margin:60px auto 0;">
+        <h2 style="font-family:var(--fuente-titulo); font-size:1.8rem; color:var(--color-primario); margin-bottom:8px;">
+          Contactar a Carlos directamente</h2>
+        <p style="color:var(--color-texto-claro); margin-bottom:28px;">Escríbele directamente por WhatsApp o correo, o
+          usa el formulario para enviarle un mensaje a través de Tribu Café.</p>
+
+        <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:32px; align-items:start;">
+
+          <!-- Acciones rápidas -->
+          <div class="contacto-directo">
+            <h3>⚡ Contacto rápido</h3>
+            <p style="font-size:0.9rem; color:var(--color-texto-claro); margin-bottom:20px;">Comunícate directamente con
+              Carlos. Responde en horario de cosecha (6am – 5pm).</p>
+
+            <div class="contacto-rapido">
+              <a href="https://wa.me/573001234567?text=Hola%20Carlos!%20Vi%20tu%20perfil%20en%20Tribu%20Caf%C3%A9%20y%20me%20interesa%20tu%20caf%C3%A9%20de%20La%20Palma."
+                class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+                💬 WhatsApp
+              </a>
+              <a href="mailto:carlos.espinosa@tribucafe.co?subject=Consulta%20caf%C3%A9%20Finca%20La%20Esperanza&body=Hola%20Carlos%2C%20vi%20tu%20perfil%20en%20Tribu%20Caf%C3%A9..."
+                class="btn btn--correo">
+                ✉️ Correo directo
+              </a>
+            </div>
+
+            <div style="background:var(--color-crema); border-radius:10px; padding:16px; font-size:0.88rem;">
+              <p style="margin-bottom:6px;"><strong style="color:var(--color-primario);">📱 WhatsApp:</strong> <span
+                  style="color:var(--color-texto-claro);">+57 300 123 4567</span></p>
+              <p style="margin-bottom:6px;"><strong style="color:var(--color-primario);">✉️ Correo:</strong> <span
+                  style="color:var(--color-texto-claro);">carlos.espinosa@tribucafe.co</span></p>
+              <p><strong style="color:var(--color-primario);">🕐 Horario:</strong> <span
+                  style="color:var(--color-texto-claro);">Lun – Sáb, 6am – 5pm</span></p>
+            </div>
+          </div>
+
+          <!-- Formulario interno -->
+          <div class="contacto-directo formulario-interno">
+            <h3>📝 Enviar mensaje por Tribu Café</h3>
+
+            <div class="exito-mensaje" id="exito-perfil">
+              <h4>✅ ¡Mensaje enviado!</h4>
+              <p>Carlos recibirá tu mensaje pronto. Normalmente responde en menos de 24 horas.</p>
+            </div>
+
+            <form id="form-caficultor" novalidate>
+              <div class="campo">
+                <label for="nombre-perfil">Tu nombre completo *</label>
+                <input type="text" id="nombre-perfil" name="nombre" placeholder="Ej: Andrés García" required>
+              </div>
+              <div class="campo">
+                <label for="correo-perfil">Tu correo electrónico *</label>
+                <input type="email" id="correo-perfil" name="correo" placeholder="tu@correo.com" required>
+              </div>
+              <div class="campo">
+                <label for="producto-perfil">Café de interés</label>
+                <input type="text" id="producto-perfil" name="producto" placeholder="Ej: Castillo Lavado 1kg">
+              </div>
+              <div class="campo">
+                <label for="mensaje-perfil">Mensaje para Carlos *</label>
+                <textarea id="mensaje-perfil" name="mensaje"
+                  placeholder="Cuéntale sobre tu interés: eres consumidor, tostador, restaurante..." required
+                  minlength="10"></textarea>
+              </div>
+              <button type="submit" class="btn btn--primario" id="btn-enviar-perfil" style="width:100%;">Enviar mensaje
+                a Carlos ☕</button>
+            </form>
+          </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+          <a href="caficultores.html" class="btn btn--outline-cafe">← Volver a todos los caficultores</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__marca-logo">
+          <img src="../assets/logo.jpeg" alt="Tribu Café">
+          <span>Tribu Café</span>
+        </div>
+        <p class="footer__descripcion">Plataforma de comercio directo que conecta caficultores de Cundinamarca con
+          consumidores que valoran el origen y la calidad.</p>
+        <div class="footer__redes">
+          <a href="#" class="footer__red-social" aria-label="Instagram">📷</a>
+          <a href="#" class="footer__red-social" aria-label="Facebook">📘</a>
+          <a href="#" class="footer__red-social" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Navegación</p>
+        <ul class="footer__lista">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="caficultores.html">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Municipios</p>
+        <ul class="footer__lista">
+          <li><a href="#">Cachipay</a></li>
+          <li><a href="#">Silvania</a></li>
+          <li><a href="#">Anolaima</a></li>
+          <li><a href="#">La Mesa</a></li>
+          <li><a href="#">Viotá</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Contacto</p>
+        <div class="footer__contacto-item"><span>📍</span><span>Facatativá, Colombia</span></div>
+        <div class="footer__contacto-item"><span>✉️</span><span>hola@tribucafe.co</span></div>
+        <div class="footer__contacto-item"><span>📞</span><span>+57 301 549 5614</span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Tribu Café. Todos los derechos reservados.</span>
+      <span>Hecho con ☕ y amor en Cundinamarca</span>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+  <script>
+    // Formulario del perfil del caficultor
+    const formCaficultor = document.getElementById('form-caficultor');
+    if (formCaficultor) {
+      formCaficultor.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nombre = document.getElementById('nombre-perfil').value.trim();
+        const correo = document.getElementById('correo-perfil').value.trim();
+        const mensaje = document.getElementById('mensaje-perfil').value.trim();
+        if (!nombre || !correo || !mensaje || mensaje.length < 10) {
+          alert('Por favor completa todos los campos obligatorios.');
+          return;
+        }
+        const btn = document.getElementById('btn-enviar-perfil');
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        setTimeout(() => {
+          formCaficultor.style.display = 'none';
+          const exito = document.getElementById('exito-perfil');
+          exito.classList.add('visible');
+          exito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 1000);
+      });
+    }
+  </script>
+</body>
+
+</html>

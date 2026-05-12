@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contáctanos — Tribu Café. ¿Eres caficultor, tostador o simplemente amas el buen café? Escríbenos.">
+  <title>Contacto — Tribu Café</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__logo">
+        <img src="../assets/logo.jpeg" alt="Tribu Café Logo" class="header__logo-img">
+        <span class="header__logo-texto">Tribu <span>Café</span></span>
+      </a>
+      <nav>
+        <ul class="nav__lista">
+          <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+          <li><a href="caficultores.html" class="nav__enlace">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+          <li><a href="contacto.html" class="nav__enlace activo nav__enlace--cta">Contacto</a></li>
+        </ul>
+        <button class="nav__hamburguesa" id="hamburguesa" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+    <div class="nav__menu-movil" id="menu-movil">
+      <ul class="nav__lista">
+        <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+        <li><a href="caficultores.html" class="nav__enlace">Caficultores</a></li>
+        <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+        <li><a href="contacto.html" class="nav__enlace">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- PÁGINA HEADER -->
+  <div class="pagina-header">
+    <h1 class="pagina-header__titulo">Contáctanos</h1>
+    <p class="pagina-header__descripcion">¿Eres caficultor, tostador o simplemente amas el buen café? Nos encanta escucharte.</p>
+  </div>
+
+  <main>
+    <section class="contacto-pagina">
+      <div class="contenedor">
+        <div class="contacto__grid">
+
+          <!-- Información de contacto -->
+          <div class="contacto__info">
+            <h2>Hablemos de café</h2>
+            <p>
+              Ya sea que quieras unirte como caficultor, comprar café de origen, hacer alianzas comerciales o simplemente saber más sobre nuestro proyecto, estamos aquí para escucharte.
+            </p>
+
+            <div class="contacto__datos">
+              <div class="dato-contacto">
+                <span class="dato-contacto__icono">📍</span>
+                <div class="dato-contacto__texto">
+                  <strong>Dirección</strong>
+                  <span>Carrera Transversal 15, Facatativá, Colombia</span>
+                </div>
+              </div>
+              <div class="dato-contacto">
+                <span class="dato-contacto__icono">✉️</span>
+                <div class="dato-contacto__texto">
+                  <strong>Correo electrónico</strong>
+                  <span>hola@tribucafe.co</span>
+                </div>
+              </div>
+              <div class="dato-contacto">
+                <span class="dato-contacto__icono">📞</span>
+                <div class="dato-contacto__texto">
+                  <strong>Teléfono / WhatsApp</strong>
+                  <span>+57 301 549 5614</span>
+                </div>
+              </div>
+              <div class="dato-contacto">
+                <span class="dato-contacto__icono">🕐</span>
+                <div class="dato-contacto__texto">
+                  <strong>Horario de atención</strong>
+                  <span>Lunes a viernes, 8am – 6pm (COL)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preguntas frecuentes -->
+            <div style="margin-top:40px;">
+              <h3 style="font-family:var(--fuente-titulo); font-size:1.2rem; color:var(--color-primario); margin-bottom:20px;">¿Tienes una de estas consultas?</h3>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="padding:14px 16px; background:var(--color-crema); border-radius:8px; border-left:3px solid var(--color-acento);">
+                  <p style="font-weight:600; color:var(--color-primario); font-size:0.9rem; margin-bottom:4px;">☕ Quiero unirme como caficultor</p>
+                  <p style="font-size:0.85rem; color:var(--color-texto-claro);">Cuéntanos sobre tu finca, región y tipo de café. Evaluamos la alianza sin costo.</p>
+                </div>
+                <div style="padding:14px 16px; background:var(--color-crema); border-radius:8px; border-left:3px solid var(--color-secundario);">
+                  <p style="font-weight:600; color:var(--color-primario); font-size:0.9rem; margin-bottom:4px;">🏪 Soy tostador o importador</p>
+                  <p style="font-size:0.85rem; color:var(--color-texto-claro);">Trabajamos con lotes desde 50 kg. Solicita muestras gratuitas de nuestros orígenes.</p>
+                </div>
+                <div style="padding:14px 16px; background:var(--color-crema); border-radius:8px; border-left:3px solid #C8A96E;">
+                  <p style="font-weight:600; color:var(--color-primario); font-size:0.9rem; margin-bottom:4px;">🎓 Prensa, academia o investigación</p>
+                  <p style="font-size:0.85rem; color:var(--color-texto-claro);">Con gusto facilitamos información, datos de impacto y entrevistas con nuestros aliados.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario -->
+          <div class="formulario-card">
+            <h3>Envíanos un mensaje</h3>
+
+            <!-- Mensaje de éxito (oculto hasta enviar) -->
+            <div class="formulario__exito" id="mensaje-exito" role="alert">
+              <div style="font-size:2.5rem; margin-bottom:12px;">☕</div>
+              <h4>¡Mensaje enviado con éxito!</h4>
+              <p>Gracias por escribirnos. Nuestro equipo revisará tu mensaje y te responderá en un máximo de 48 horas hábiles.</p>
+            </div>
+
+            <form id="formulario-contacto" novalidate>
+
+              <!-- Nombre -->
+              <div class="campo">
+                <label for="nombre">Nombre completo *</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Ej: María García"
+                  required
+                  autocomplete="name">
+                <span class="campo__error" id="error-nombre"></span>
+              </div>
+
+              <!-- Email -->
+              <div class="campo">
+                <label for="email">Correo electrónico *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                  autocomplete="email">
+                <span class="campo__error" id="error-email"></span>
+              </div>
+
+              <!-- Teléfono (opcional) -->
+              <div class="campo">
+                <label for="telefono">Teléfono / WhatsApp <span style="color:var(--color-texto-claro); font-weight:400;">(opcional)</span></label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  placeholder="+57 300 000 0000"
+                  autocomplete="tel">
+              </div>
+
+              <!-- Tipo de consulta -->
+              <div class="campo">
+                <label for="tipo">Tipo de consulta *</label>
+                <select id="tipo" name="tipo" required>
+                  <option value="" disabled selected>Selecciona una opción…</option>
+                  <option value="caficultor">Quiero unirme como caficultor</option>
+                  <option value="tostador">Soy tostador / importador</option>
+                  <option value="prensa">Prensa o medios</option>
+                  <option value="colaboracion">Colaboración o alianza</option>
+                  <option value="otro">Otro</option>
+                </select>
+                <span class="campo__error" id="error-tipo"></span>
+              </div>
+
+              <!-- Mensaje -->
+              <div class="campo">
+                <label for="mensaje">Mensaje *</label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  placeholder="Cuéntanos sobre tu consulta, proyecto o propuesta…"
+                  required></textarea>
+                <span class="campo__error" id="error-mensaje"></span>
+              </div>
+
+              <!-- Política de privacidad -->
+              <div class="campo" style="display:flex; align-items:flex-start; gap:10px; flex-direction:row; margin-bottom:24px;">
+                <input
+                  type="checkbox"
+                  id="privacidad"
+                  name="privacidad"
+                  required
+                  style="width:auto; margin-top:4px; accent-color:var(--color-secundario);">
+                <label for="privacidad" style="font-size:0.85rem; color:var(--color-texto-claro); font-weight:400; cursor:pointer;">
+                  Acepto el tratamiento de mis datos personales conforme a la política de privacidad de Tribu Café. *
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn--primario" id="btn-enviar" style="width:100%; font-size:1rem;">
+                Enviar mensaje ✉️
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__marca-logo">
+          <img src="../assets/logo.jpeg" alt="Tribu Café">
+          <span>Tribu Café</span>
+        </div>
+        <p class="footer__descripcion">Plataforma de comercio directo que conecta caficultores artesanales de Cundinamarca con consumidores que valoran el origen y la calidad.</p>
+        <div class="footer__redes">
+          <a href="#" class="footer__red-social" aria-label="Instagram">📷</a>
+          <a href="#" class="footer__red-social" aria-label="Facebook">📘</a>
+          <a href="#" class="footer__red-social" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Navegación</p>
+        <ul class="footer__lista">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="caficultores.html">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Orígenes</p>
+        <ul class="footer__lista">
+          <li><a href="#">Colombia</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Contacto</p>
+        <div class="footer__contacto-item"><span>📍</span><span>Facatativá Colombia</span></div>
+        <div class="footer__contacto-item"><span>✉️</span><span>hola@tribucafe.co</span></div>
+        <div class="footer__contacto-item"><span>📞</span><span>+57 301 549 5614</span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Tribu Café. Todos los derechos reservados.</span>
+      <span>Hecho con ☕ y amor en Cundinamarca</span>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

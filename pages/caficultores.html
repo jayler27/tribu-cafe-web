@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Conoce a los caficultores artesanales de Tribu Café. Familias productoras de Cundinamarca, Colombia.">
+  <title>Caficultores — Tribu Café</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="../index.html" class="header__logo">
+        <img src="../assets/logo.jpeg" alt="Tribu Café Logo" class="header__logo-img">
+        <span class="header__logo-texto">Tribu <span>Café</span></span>
+      </a>
+      <nav>
+        <ul class="nav__lista">
+          <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+          <li><a href="caficultores.html" class="nav__enlace activo">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+          <li><a href="contacto.html" class="nav__enlace nav__enlace--cta">Contacto</a></li>
+        </ul>
+        <button class="nav__hamburguesa" id="hamburguesa" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </div>
+    <div class="nav__menu-movil" id="menu-movil">
+      <ul class="nav__lista">
+        <li><a href="../index.html" class="nav__enlace">Inicio</a></li>
+        <li><a href="caficultores.html" class="nav__enlace">Caficultores</a></li>
+        <li><a href="sobre-nosotros.html" class="nav__enlace">Sobre nosotros</a></li>
+        <li><a href="contacto.html" class="nav__enlace">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="pagina-header">
+    <h1 class="pagina-header__titulo">Nuestros Caficultores</h1>
+    <p class="pagina-header__descripcion">Familias productoras de Cundinamarca que cultivan café especial con
+      dedicación, tradición e innovación.</p>
+  </div>
+
+  <main>
+    <section class="caficultores-pagina">
+      <div class="contenedor">
+
+        <div class="caficultores__filtros" role="group" aria-label="Filtrar por municipio">
+          <button class="filtro-btn activo" data-region="todos">Todos los municipios</button>
+          <button class="filtro-btn" data-region="Cachipay">Cachipay</button>
+          <button class="filtro-btn" data-region="Silvania">Silvania</button>
+          <button class="filtro-btn" data-region="anolaima">Anolaima</button>
+          <button class="filtro-btn" data-region="La Mesa">La Mesa</button>
+          <button class="filtro-btn" data-region="Viotá">Viotá</button>
+        </div>
+
+        <div class="caficultores__grid">
+
+          <article class="tarjeta-caficultor" data-region="Cachipay">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&h=320&fit=crop"
+                alt="Bhakti Coffee Farm, Cachipay, Cundinamarca" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 Cachipay, Cundinamarca · 1,400 - 1,800 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">Carlos Espinosa Vargas</h2>
+              <p class="tarjeta-caficultor__descripcion">Caficultor con más de 10 años de experiencia en la producción
+                de café de especialidad. En la finca Bhakti Coffee Farm, trabaja bajo prácticas sostenibles, enfocándose
+                en procesos lavados que resaltan perfiles limpios y balanceados.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Castillo, Cenicafé 1</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-caficultor" data-region="Silvania">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=500&h=320&fit=crop"
+                alt="Finca Cosecha Real, Silvania Cundinamarca" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 Silvania, Cundinamarca · 1,500 - 1,900 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">María Consuelo Rojas</h2>
+              <p class="tarjeta-caficultor__descripcion">Líder comunitaria de Silvania. Su café honey process tiene
+                cuerpo
+                dulce y notas a caramelo, combinando saberes tradicionales con técnicas modernas.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Caturra, Colombia</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-caficultor" data-region="anolaima">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=500&h=320&fit=crop"
+                alt="Finca El Mirador, Anolaima Cundinamarca" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 Anolaima, Cundinamarca · 1,550 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">Jorge Niño Bermúdez</h2>
+              <p class="tarjeta-caficultor__descripcion">Pionero del café especial en Anolaima. Experimenta con
+                fermentaciones anaeróbicas que extraen notas florales únicas de sus Tabi y Geisha.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Tabi, Geisha</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-caficultor" data-region="Silvania">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=320&fit=crop"
+                alt="Finca La Esperanza, Silvania, Cundinamarca" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 Silvania, Cundinamarca · 1,500 - 1,900 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">Luz Dary Morales Vega</h2>
+              <p class="tarjeta-caficultor__descripcion">Con 28 años en caficultura, Luz Dary representa la tradición de
+                Silvania. Su café washed es apreciado por su cuerpo cremoso y dulzor natural.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Borbón, Caturra</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-caficultor" data-region="La Mesa">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=320&fit=crop"
+                alt="Finca ZAMARKANDA, La Mesa, Cundinamarcaa" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 La Mesa, Cundinamarca · 1,300 - 1,700 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">Hernando Pardo Castro</h2>
+              <p class="tarjeta-caficultor__descripcion">Heredero de la tradición cafetera de La Mesa. Cultiva en
+                laderas
+                de alta pendiente que dan a su café una complejidad única. Sus naturales son buscados por tostadores
+                bogotanos.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Colombia, Castillo</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="tarjeta-caficultor" data-region="Viotá">
+            <div class="tarjeta-caficultor__imagen-wrapper">
+              <img src="https://images.unsplash.com/photo-1567861911437-538298e4232c?w=500&h=320&fit=crop"
+                alt="Hacienda Cafetera Ceylán, Viotá, Cundinamarca" class="tarjeta-caficultor__imagen" loading="lazy">
+              <span class="tarjeta-caficultor__badge">Cundinamarca</span>
+            </div>
+            <div class="tarjeta-caficultor__cuerpo">
+              <p class="tarjeta-caficultor__region">📍 Viotá, Cundinamarca · 1,200 - 1,800 msnm</p>
+              <h2 class="tarjeta-caficultor__nombre">Miguel Angel Torres</h2>
+              <p class="tarjeta-caficultor__descripcion">Caficultor que integra la producción de café con turismo rural.
+                En la Hacienda Ceylán promueve la cultura cafetera y el contacto directo con el consumidor.</p>
+              <div class="tarjeta-caficultor__pie">
+                <span class="tarjeta-caficultor__variedad"><strong>Variedad:</strong> Cenicafé 1, Tabi</span>
+                <a href="caficultor-detalle.html" class="btn btn--cafe" style="padding:8px 18px; font-size:0.88rem;">Ver
+                  perfil</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__marca-logo">
+          <img src="../assets/logo.jpeg" alt="Tribu Café">
+          <span>Tribu Café</span>
+        </div>
+        <p class="footer__descripcion">Plataforma de comercio directo que conecta caficultores de Cundinamarca con
+          consumidores que valoran el origen y la calidad.</p>
+        <div class="footer__redes">
+          <a href="#" class="footer__red-social" aria-label="Instagram">📷</a>
+          <a href="#" class="footer__red-social" aria-label="Facebook">📘</a>
+          <a href="#" class="footer__red-social" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Navegación</p>
+        <ul class="footer__lista">
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="caficultores.html">Caficultores</a></li>
+          <li><a href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Municipios</p>
+        <ul class="footer__lista">
+          <li><a href="#">Cachipay</a></li>
+          <li><a href="#">Silvania</a></li>
+          <li><a href="#">Anolaima</a></li>
+          <li><a href="#">La Mesa</a></li>
+          <li><a href="#">Viotá</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__col-titulo">Contacto</p>
+        <div class="footer__contacto-item"><span>📍</span><span>Facatativá, Colombia</span></div>
+        <div class="footer__contacto-item"><span>✉️</span><span>hola@tribucafe.co</span></div>
+        <div class="footer__contacto-item"><span>📞</span><span>+57 301 549 5614</span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Tribu Café. Todos los derechos reservados.</span>
+      <span>Hecho con ☕ y amor en Cundinamarca</span>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+
+</html>
